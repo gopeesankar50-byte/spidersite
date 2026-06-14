@@ -1,0 +1,300 @@
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --header-height: 70px;
+    --navbar-height: 50px;
+    --sidebar-width: 250px;
+
+    --red: #b30000;
+    --light-red: #ff9999;
+    --yellow: #ffcc00;
+    --light-yellow: #ffe066;
+    --orange: #ff4500;
+    --white: #ffffff;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8dc;
+    color: #333;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: var(--header-height);
+    background: var(--red);
+    color: var(--yellow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 3px solid var(--orange);
+}
+
+/* =========================
+   TOP NAVIGATION
+========================= */
+.topnav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    background: var(--yellow);
+    border-bottom: 3px solid var(--orange);
+    z-index: 999;
+}
+
+.topnav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.topnav li {
+    flex: 1;
+}
+
+.topnav a {
+    display: block;
+    text-align: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--red);
+    transition: 0.3s;
+}
+
+.topnav li:nth-child(odd) a {
+    background: var(--light-yellow);
+}
+
+.topnav li:nth-child(even) a {
+    background: var(--light-red);
+}
+
+.topnav a:hover,
+.topnav a.active {
+    background: var(--orange);
+    color: var(--yellow);
+}
+
+/* =========================
+   LEFT SIDEBAR
+========================= */
+.manga-chapters-nav {
+    position: fixed;
+    top: calc(var(--header-height) + var(--navbar-height));
+    left: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--header-height) - var(--navbar-height));
+    background: var(--yellow);
+    overflow-y: auto;
+    border-right: 4px solid var(--orange);
+}
+
+.manga-chapters-nav ul {
+    list-style: none;
+}
+
+.manga-chapters-nav a {
+    display: block;
+    padding: 14px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--red);
+    border-bottom: 1px solid var(--orange);
+    transition: 0.3s;
+}
+
+.manga-chapters-nav li:nth-child(odd) a {
+    background: var(--light-yellow);
+}
+
+.manga-chapters-nav li:nth-child(even) a {
+    background: var(--light-red);
+}
+
+.manga-chapters-nav a:hover,
+.manga-chapters-nav a.active {
+    background: var(--orange);
+    color: var(--yellow);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.content,
+.contact-section,
+.gallery {
+    margin-top: calc(var(--header-height) + var(--navbar-height) + 20px);
+    margin-left: calc(var(--sidebar-width) + 20px);
+    padding: 25px;
+}
+
+.content h2,
+.content h3,
+.contact-section h2 {
+    color: var(--red);
+    margin-bottom: 15px;
+}
+
+.content p,
+.contact-section p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.content ul {
+    margin-left: 25px;
+}
+
+/* =========================
+   CONTENT CARDS
+========================= */
+.content section {
+    background: white;
+    margin-top: 20px;
+    padding: 20px;
+    border-left: 6px solid var(--orange);
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   CONTACT FORM
+========================= */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form label {
+    font-weight: bold;
+    color: var(--red);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--yellow);
+    border-radius: 5px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+.contact-form button {
+    width: fit-content;
+    padding: 12px 25px;
+    background: var(--red);
+    color: var(--yellow);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background: var(--orange);
+}
+
+/* =========================
+   GALLERY
+========================= */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border-top: 5px solid var(--orange);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card h3 {
+    text-align: center;
+    color: var(--red);
+    margin: 15px 0;
+}
+
+.card p {
+    text-align: center;
+    padding: 0 15px 20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    margin-left: var(--sidebar-width);
+    background: var(--red);
+    color: var(--yellow);
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    .manga-chapters-nav {
+        display: none;
+    }
+
+    .content,
+    .contact-section,
+    .gallery,
+    footer {
+        margin-left: 0;
+    }
+
+    .topnav ul {
+        flex-direction: column;
+    }
+
+    .topnav li {
+        width: 100%;
+    }
+
+    .content,
+    .contact-section,
+    .gallery {
+        padding: 15px;
+    }
+}
